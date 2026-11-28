@@ -54,7 +54,9 @@ app.get("/users", (req, res) => {
 });
 
 app.post("/users", (req, res) => {
-  console.log("data from client", req.body);
+  const newUser = req.body;
+  newUser.id = users.length + 1;
+  users.push(newUser);
 
   res.send({
     success: true,
